@@ -27,11 +27,11 @@ SCENES = [
     dict(id='why', type='w', data=dict(widget='list', tag=T('02', '神曲为什么洗脑', '🧠'), items=[
         dict(t='节奏欢快', s='容易跟着动', cue='y1'), dict(t='旋律走向简单', s='上去、下来，好记', cue='y2'),
         dict(t='几个特别的音程', s='简单里带点不一样', cue='y3'), dict(t='听得多', s='听六遍比听两遍更容易洗脑', cue='y4')]), steps=[
-        say("伦敦一个研究团队，分析了将近两百首“洗脑神曲”，找出三个关键：[[y1]]节奏欢快，[[y2]]旋律走向简单，[[y3]]再加上几个特别的音程，好记，又有点与众不同。"),
+        say("[[y1]]伦敦一个研究团队，分析了将近两百首“洗脑神曲”，找出三个关键：节奏欢快，[[y2]]旋律走向简单，[[y3]]再加上几个特别的音程，好记，又有点与众不同。"),
         say("[[y4]]还有一条：*听得越多*，越容易洗脑。听六遍，比听两遍更容易卡住。短视频一遍遍循环播放，难怪神曲一批一批地冒出来。"),
     ]),
     dict(id='quiz', type='ab', data=dict(tag=T('03', '盲听', '🎹'), title='哪段更容易卡在脑子里？', sub='两段旋律都是现写的 · 程序弹奏', blind=True,
-                                         a=dict(clip='e_sticky', label='洗脑配方', kind='432'), b=dict(clip='e_plain', label='慢悠悠、不重复', kind='440'))),
+                                         a=dict(clip='e_sticky', label='洗脑配方', kind='432'), b=dict(clip='e_plain', label='慢、不重复', kind='440'))),
     dict(id='bear', type='w', data=dict(widget='figs', tag=T('04', '先做个小实验', '🐻'), mode='one', items=[
         dict(src=FIG_URLS['bear'], tag='白熊效应', cap='越不让想，越会去想', cue='b1')]), steps=[
         say("[[b1]]那怎么把它赶走？先做个小实验：接下来三秒，*不要*去想一只白熊。"), wait(2.2),
