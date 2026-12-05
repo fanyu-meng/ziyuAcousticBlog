@@ -4,8 +4,9 @@
   python3 pack.py <稿子名>
 
 The script module carries the package text as XHS = dict(aid, body, tags, cover_t (seconds into the video for the cover frame),
-author (guest author, optional), doubts=[…], notes=[…]). Output: out/发布包/<n>_<标题>/ and a zip of that folder.
-The title is the original article title (rule: adapted videos keep it); over 20 characters it is marked for the author to decide.
+author (guest author, optional), doubts=[…], notes=[…], title (the 小红书 title, only when the original is over 20 characters:
+kept as close to the original as possible), cover_title (only to fix a typo in the original; the cover shows the original title otherwise)). Output: out/发布包/<n>_<标题>/ and a zip of that folder.
+The title is the original article title (rule: adapted videos keep it); over 20 characters without a short `title` it is marked for the author to decide.
 """
 import importlib, json, os, re, shutil, subprocess, sys, zipfile
 
@@ -36,7 +37,8 @@ def main():
     X = mod.XHS
     out = f'{HERE}/out/{style}'
     mp4 = f'{out}/{mod.OUTPUT}.mp4'
-    title = original(X['aid'])
+    orig = original(X['aid'])
+    title = X.get('title', orig)
     long = len(title) > 20
     tags = X['tags'].split()
     assert len(tags) == 10 and len(set(tags)) == 10, 'need 10 distinct topics'
@@ -45,7 +47,7 @@ def main():
     assert not bad, f'banned words in package text: {bad}'
 
     n = number(X['aid'])
-    safe = re.sub(r'[\\/:*?"<>|“”？！，。：、（）()\s]+', '', title)[:24]
+    safe = re.sub(r'[\\/:*?"<>|“”？！，。：、（）()\s]+', '', orig)[:24]
     d = f'{HERE}/out/发布包/{n:02d}_{safe}'
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     shutil.copy2(mp4, f'{d}/{os.path.basename(mp4)}')
@@ -59,7 +61,7 @@ def main():
             X['cover_t'] = next(st['start'] + 0.5 for sc in TL['scenes'] for st in sc['steps'] if st['kind'] == 'wait' and st.get('name') == 'pick')
         mode = {'vibe.html': 'vibe', 'caps.html': 'caps'}.get(mod.PAGE, 'quiz')
         sub = X.get('cover_sub', '')
-        subprocess.run(['node', f'{HERE}/cover2.cjs', f'{HERE}/web/{mod.PAGE}', f'{out}/timeline.js', f'{d}/封面.jpg', str(X['cover_t']), mode, title, sub], check=True)
+        subprocess.run(['node', f'{HERE}/cover2.cjs', f'{HERE}/web/{mod.PAGE}', f'{out}/timeline.js', f'{d}/封面.jpg', str(X['cover_t']), mode, X.get('cover_title', orig), sub], check=True)
 
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4]))
     lines = [f'# {title}', '',
@@ -71,6 +73,8 @@ def main():
     lines += ['## 标题', '', title, '']
     if long:
         lines += [f'原标题 {len(title)} 字，超过小红书 20 字的上限，请你定一个标题。', '']
+    elif title != orig:
+        lines += [f'原标题「{orig}」{len(orig)} 字' + ('，超过小红书 20 字的上限，按原标题压短，封面上仍是原标题。' if len(orig) > 20 else '，改了一个错字。'), '']
     lines += ['## 正文', '', X['body'], '']
     if X.get('author'):
         lines += [f'作者：{X["author"]}', '']
