@@ -8,7 +8,7 @@ PAGE, OUTPUT = 'caps.html', 'JuliusSmith_B版'
 VOICE, RATE = 'zh-CN-YunjianNeural', '+38%'
 GAP, LEAD, TAIL = 0.1, 0.25, 1.0
 VOICE_DB, CLIP_DB, MUSIC_DB, DUCK = -19.0, -21.0, -34.0, 0.6
-CLIPS = {'j_tune': dict(gen=tune), 'j_bts': dict(gen=burst_then_string, parts=WG), 'j_three': dict(gen=three, parts=VOICES)}
+CLIPS = {'j_tune': dict(gen=tune, limit=0.35), 'j_bts': dict(gen=burst_then_string, parts=WG, limit=0.35), 'j_three': dict(gen=three, parts=VOICES, limit=0.35)}   # plucks are spiky
 SOURCES = ['原文：《声学大咖系列（六）：Julius O. Smith》，文：子鱼',
            '资料：Smith, Physical Modeling Using Digital Waveguides（1992）；斯坦福大学 CCRMA；Karplus & Strong（1983）',
            '片中的琴声都是程序合成的']
