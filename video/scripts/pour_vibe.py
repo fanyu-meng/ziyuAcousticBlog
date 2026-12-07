@@ -9,7 +9,7 @@ GAP, LEAD, TAIL = 0.12, 0.3, 1.2
 VOICE_DB, CLIP_DB, MUSIC_DB, DUCK = -19.0, -21.0, -34.0, 0.55
 W = lambda widget, head, **d: dict(widget=widget, head=head, **d)
 SCENES = [
-    dict(id='intro', type='full', data=dict(widget='hook', no='00', chap='倒水的声音', title='倒水的声音<br><em>为什么越来越尖？</em>',
+    dict(id='intro', type='full', data=dict(widget='hook', no='00', chap='倒水的声音', title='倒水的声音<br>为什么<br><em>越来越尖？</em>',
                                             chips=[('一杯水里，藏着三个声源', 'rule'), ('声音都是程序模拟的', 'syn'), ('耳机音量先调小', 'ear')]), steps=[
         clip('w_pour', gap=0.15),
         say("往杯子里倒水，声音会从低到高，越来越“尖”。为什么？"),
